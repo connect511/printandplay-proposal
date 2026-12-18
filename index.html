@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print & Play Co. × Digistick — Growth Proposal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--y:#ffd21f;--r:#e11d12;--c:#fbf7ee;--ink:#141210;--soft:#57534a;--line:#e2dccd;--mint:#b9e4d0}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--c);color:var(--ink);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,.disp{font-family:"Bowlby One",Impact,sans-serif;font-weight:400;line-height:1.02;letter-spacing:-.5px}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:14px}
+h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+p.lead{font-size:18px;color:var(--soft);max-width:720px;margin-bottom:26px}
+.eyebrow{display:inline-block;font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase;background:var(--ink);color:var(--y);padding:6px 11px;border-radius:6px;margin-bottom:16px}
+section{padding:72px 0;border-top:2px solid var(--ink)}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:var(--y);border-bottom:2px solid var(--ink)}
+.top .w{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.brand img{height:42px;width:auto;border-radius:8px;border:2px solid var(--ink)}
+.nav{display:flex;gap:18px;font-weight:700;font-size:14px}
+.nav a{text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.cta{background:var(--r);color:#fff;text-decoration:none;font-weight:800;padding:10px 16px;border-radius:999px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);white-space:nowrap;font-size:14px}
+/* hero */
+.hero{background:var(--y);padding:56px 0 64px;border-top:0}
+.hero .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,78px);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--r)}
+.hero p{font-size:19px;max-width:520px;margin-bottom:26px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;font-weight:600}
+.meta span b{font-weight:800}
+.collage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:rotate(2deg)}
+.collage img{aspect-ratio:3/4;object-fit:cover;border-radius:12px;border:2px solid var(--ink)}
+/* offer cards */
+.offer{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:20px;box-shadow:5px 5px 0 var(--ink)}
+.card small{display:block;font-weight:700;color:var(--soft);font-size:13px;margin-bottom:6px}
+.card .big{font-family:"Bowlby One",sans-serif;font-size:30px;line-height:1.1}
+.card .sub{font-size:13px;color:var(--soft);margin-top:6px}
+.card.free{background:var(--mint)}
+.card.hot{background:var(--r);color:#fff}.card.hot small,.card.hot .sub{color:#ffe7e4}
+.strike{text-decoration:line-through;opacity:.6;font-size:15px;font-family:"Plus Jakarta Sans";font-weight:700}
+/* tables */
+.tbl{overflow-x:auto;border:2px solid var(--ink);border-radius:16px;background:#fff;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--ink);color:#fff;font-size:13px;letter-spacing:.3px;text-transform:uppercase}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--soft);font-weight:700;width:36px}
+td.p{white-space:nowrap;font-weight:800;text-align:right}
+th.p{text-align:right}
+tr.sub td{background:#fff8d6;font-weight:800}
+tr.tot td{background:var(--y);font-weight:800;font-size:16px}
+tr.alt td{background:var(--mint);font-weight:700}
+td .free{background:var(--mint);border:1.5px solid var(--ink);padding:2px 9px;border-radius:999px;font-size:13px}
+.note{font-size:14px;color:var(--soft);margin-top:12px}
+/* insta */
+.insta{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.insta img.mock{border-radius:18px;border:2px solid var(--ink)}
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.posts img{aspect-ratio:3/4;object-fit:cover;border-radius:8px}
+.swatch{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.swatch div{width:84px;height:84px;border-radius:14px;border:2px solid var(--ink);padding:8px;display:flex;align-items:flex-end;font-size:12px;font-weight:800}
+/* two-col compare */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:20px}
+.box h4{font-size:16px;font-weight:800;margin-bottom:8px}
+.box ul{padding-left:18px;font-size:15px}
+.box li{margin:4px 0}
+/* timeline */
+.steps{list-style:none;counter-reset:s;display:grid;gap:10px}
+.steps li{counter-increment:s;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px 14px 66px;position:relative}
+.steps li:before{content:counter(s);position:absolute;left:14px;top:12px;width:38px;height:38px;border-radius:50%;background:var(--y);border:2px solid var(--ink);font-family:"Bowlby One";display:grid;place-items:center}
+.steps b{display:block}
+.steps span{color:var(--soft);font-size:15px}
+footer{background:var(--ink);color:#fff;padding:56px 0 40px}
+footer .disp{font-size:clamp(34px,6vw,60px);color:var(--y);margin-bottom:16px}
+footer p{color:#d7d2c6;max-width:620px}
+footer .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+footer .row a{background:var(--y);color:var(--ink);text-decoration:none;font-weight:800;padding:12px 18px;border-radius:999px}
+footer .row a.o{background:transparent;color:#fff;border:2px solid #fff}
+.fine{margin-top:36px;font-size:13px;color:#a8a294}
+@media (max-width:900px){
+ .nav{display:none}
+ .hero .grid,.insta,.two{grid-template-columns:1fr}
+ .offer{grid-template-columns:1fr 1fr}
+ .collage{transform:none}
+}
+@media (max-width:560px){
+ section{padding:52px 0}
+ .offer{grid-template-columns:1fr}
+ .top .w{height:58px}
+ .brand span{display:none}
+ .cta{padding:8px 13px;font-size:13px}
+ table{font-size:14px}
+ th,td{padding:10px 10px}
+ td.n{display:none}th.n{display:none}
+ .hide-s{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+ <a class="brand" href="#top"><img src="img/logo.jpg" alt="Print & Play Co. logo"><span>Print &amp; Play Co. × Digistick</span></a>
+ <nav class="nav"><a href="#insta">Instagram</a><a href="#scope">Scope</a><a href="#pricing">Pricing</a><a href="#timeline">Timeline</a></nav>
+ <a class="cta" href="#pricing">See pricing</a>
+</div></header>
+
+<section class="hero" id="top"><div class="w grid">
+ <div>
+  <span class="eyebrow">Growth proposal · December 2026</span>
+  <h1>From printer to <em>brand.</em> In 30 days.</h1>
+  <p>Digistick will turn Print &amp; Play Co. into a full D2C collectibles brand: identity, Shopify store, payments, shipping, Google, product shoots, social media and ads, run by one team.</p>
+  <div class="meta"><span>Prepared for <b>Print &amp; Play Co.</b></span><span>By <b>Digistick</b>, Noida</span><span>Valid <b>15 days</b></span></div>
+ </div>
+ <div class="collage">
+  <img src="img/p1.jpg" alt=""><img src="img/p3.jpg" alt=""><img src="img/p2.jpg" alt="">
+  <img src="img/p5.jpg" alt=""><img src="img/p6.jpg" alt=""><img src="img/p4.jpg" alt="">
+ </div>
+</div></section>
+
+<section><div class="w">
+ <span class="eyebrow">The offer</span>
+ <h2>₹70,000 of website, free.</h2>
+ <p class="lead">A full first month of marketing costs less than the website alone. Then a simple monthly retainer.</p>
+ <div class="offer">
+  <div class="card free"><small>Custom store website</small><div class="big">FREE</div><div class="sub"><span class="strike">₹30,000</span></div></div>
+  <div class="card free"><small>Premium Shopify theme</small><div class="big">FREE</div><div class="sub"><span class="strike">₹40,000</span></div></div>
+  <div class="card hot"><small>Month 1 · launch package</small><div class="big">₹48,000</div><div class="sub">+ GST · everything set up and running</div></div>
+  <div class="card"><small>Month 2 onwards</small><div class="big">₹15,000</div><div class="sub">+ GST per month · ₹14,000 on 6 months</div></div>
+ </div>
+ <p class="note">AI image generation for products, lifestyle scenes and ads is included every month at no extra cost.</p>
+</div></section>
+
+<section><div class="w">
+ <span class="eyebrow">Where we are</span>
+ <h2>Great products. No brand around them yet.</h2>
+ <p class="lead">Print &amp; Play Co. has the hardest part: in-house 3D printers that make almost anything to order. Buyers only trust a small 3D printing brand when it looks like a real D2C label.</p>
+ <div class="two">
+  <div class="box"><h4>What we have</h4><ul>
+   <li>Made-to-order 3D printing on own printers</li>
+   <li>9 categories: superhero figures &amp; props, creature figures, anime, cartoon characters, controller stands, convertible book games, articulated fidget toys, movie characters, decor</li>
+   <li>A store preview already built by Digistick</li></ul></div>
+  <div class="box"><h4>What is missing</h4><ul>
+   <li>A consistent brand look across store, posts and packaging</li>
+   <li>A live store with payments, shipping and Google listings</li>
+   <li>A content system and paid ads that bring buyers every week</li></ul></div>
+ </div>
+ <p class="note">Positioning line we will build towards: <b>"Made to order. Layer by layer."</b></p>
+</div></section>
+
+<section><div class="w">
+ <span class="eyebrow">Inspiration</span>
+ <h2>The DailyObjects playbook, made for collectibles.</h2>
+ <p class="lead"><a href="https://www.instagram.com/dailyobjects_official/" target="_blank" rel="noopener">DailyObjects</a> turned desk and tech accessories into a design-led lifestyle brand. We borrow its system, not its products.</p>
+ <div class="tbl"><table>
+  <tr><th>What DailyObjects does</th><th>How Print &amp; Play Co. uses it</th></tr>
+  <tr><td>One colour story across the grid</td><td>Sun Yellow, Play Red and Cream on every post</td></tr>
+  <tr><td>Products on bold seamless backdrops</td><td>Figures and stands on solid colour with hard sunlight shadows</td></tr>
+  <tr><td>Lifestyle shots in real desks and homes</td><td>Controller stands on gaming desks, decor on shelves, figures in hand</td></tr>
+  <tr><td>Typographic posts between product shots</td><td>"Made to order" and gifting messages as type-only posts</td></tr>
+  <tr><td>Carousels that solve a need</td><td>"Gifts under ₹999", "Desk upgrades for gamers", "Build your shelf"</td></tr>
+  <tr><td>Launch drops and collabs</td><td>Monthly character drops and creator collabs</td></tr>
+ </table></div>
+ <p class="note">Our edge DailyObjects cannot copy: <b>the making</b>. Printer time-lapses, painting close-ups and "from file to figure" reels.</p>
+</div></section>
+
+<section id="insta"><div class="w">
+ <span class="eyebrow">Concept · 90 days from now</span>
+ <h2>Your Instagram, after Digistick.</h2>
+ <p class="lead">One colour story, a fixed posting rhythm and a mix of product, lifestyle and making content. Visuals are AI-generated to show the direction; the real feed uses your products from the shoot.</p>
+ <div class="insta">
+  <img class="mock" src="img/grid.jpg" alt="Concept mockup of the Print & Play Co. Instagram profile with a 3 by 3 grid of posts">
+  <div>
+   <div class="posts">
+    <img src="img/p1.jpg" alt="Launch post on yellow"><img src="img/p3.jpg" alt="Flexi dragon on mint"><img src="img/p2.jpg" alt="Controller stand on a desk">
+    <img src="img/p4.jpg" alt="Printer nozzle printing a figure"><img src="img/p5.jpg" alt="Type post on red"><img src="img/p6.jpg" alt="Chibi figure in hand">
+    <img src="img/p7.jpg" alt="Vase and moon lamp on a shelf"><img src="img/p8.jpg" alt="Desk upgrades carousel"><img src="img/p9.jpg" alt="Painting a knight figure">
+   </div>
+   <div class="swatch">
+    <div style="background:#ffd21f">Sun Yellow</div><div style="background:#e11d12;color:#fff">Play Red</div><div style="background:#fbf7ee">Cream</div><div style="background:#141210;color:#fff">Ink</div><div style="background:#b9e4d0">Mint</div>
+   </div>
+   <div class="tbl"><table>
+    <tr><th>Row</th><th>Rhythm</th></tr>
+    <tr><td>1</td><td>Launch post · colour-pop product · lifestyle setup</td></tr>
+    <tr><td>2</td><td>Making reel · type post · real hands, real use</td></tr>
+    <tr><td>3</td><td>Home decor · value carousel · painting reel</td></tr>
+   </table></div>
+   <p class="note">Follower and post counts in the mockup are illustrative targets, not results.</p>
+  </div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <span class="eyebrow">Brand identity</span>
+ <h2>One system for every touchpoint.</h2>
+ <div class="tbl"><table>
+  <tr><th>Element</th><th>Direction</th></tr>
+  <tr><td><b>Logo</b></td><td>Refined master logo, profile-picture icon, white and dark versions</td></tr>
+  <tr><td><b>Colours</b></td><td>Sun Yellow, Play Red, Cream, Ink; Mint and Lavender as backdrop accents</td></tr>
+  <tr><td><b>Type</b></td><td>Bold condensed display for headlines, Plus Jakarta Sans for body text</td></tr>
+  <tr><td><b>Photography</b></td><td>Solid colour backdrops, hard sunlight shadows, real desks and shelves, hands in frame</td></tr>
+  <tr><td><b>Voice</b></td><td>Playful, short, collector-friendly; Hinglish allowed in reels</td></tr>
+  <tr><td><b>Templates</b></td><td>12 post templates: launch, product, type post, carousel, review, offer, story set</td></tr>
+  <tr><td><b>Packaging</b></td><td>Box sticker, thank-you card and QR card for reviews and repeat orders</td></tr>
+ </table></div>
+</div></section>
+
+<section id="scope"><div class="w">
+ <span class="eyebrow">Scope of work</span>
+ <h2>Month 1 builds it. Every month grows it.</h2>
+ <div class="two">
+  <div class="box"><h4>Month 1 · launch package</h4><ul>
+   <li>Branding &amp; creative design</li><li>Custom website on a premium Shopify theme</li><li>Shopify setup and product upload</li><li>Razorpay payment gateway</li><li>Shiprocket logistics</li><li>Google Merchant Center, Search Console, GA4, Business Profile</li><li>Meta Business Suite, Instagram shop, Pixel + Conversions API</li><li>WhatsApp Business and email automations</li><li>Product photography shoot day + 4 reels</li><li>AI image generation</li><li>Social media and ads management</li><li>SEO &amp; GEO basics, analytics and reporting</li></ul></div>
+  <div class="box"><h4>Month 2 onwards · growth retainer</h4><ul>
+   <li>12 feed posts + 6 reels + daily stories</li><li>Monthly content calendar, approved in advance</li><li>Meta + Google ads, new creatives every 2 weeks</li><li>AI images and ad creatives</li><li>New product photography (up to 10)</li><li>Website care and one conversion improvement</li><li>2 email / WhatsApp campaigns</li><li>SEO &amp; GEO: on-page fixes + 2 blogs</li><li>Influencer and UGC outreach</li><li>Monthly report + review call</li></ul></div>
+ </div>
+</div></section>
+
+<section id="pricing"><div class="w">
+ <span class="eyebrow">Pricing</span>
+ <h2>Every rupee, itemised.</h2>
+ <p class="lead">Month 1 costs ₹48,000 + GST with ₹70,000 of website and theme value free. From month 2 the retainer is ₹15,000 + GST.</p>
+
+ <h3>Complimentary · ₹70,000 value</h3>
+ <div class="tbl"><table>
+  <tr><th class="n">#</th><th>Item</th><th class="hide-s">What it includes</th><th class="p">Value</th><th class="p">You pay</th></tr>
+  <tr><td class="n">1</td><td><b>Custom store website</b></td><td class="hide-s">Home, 9 category collections, product page, cart, checkout, About, Custom order form, policies, FAQ, mobile optimisation</td><td class="p">₹30,000</td><td class="p"><span class="free">Free</span></td></tr>
+  <tr><td class="n">2</td><td><b>Premium Shopify theme</b></td><td class="hide-s">Licensed premium theme, set up and styled to the brand</td><td class="p">₹40,000</td><td class="p"><span class="free">Free</span></td></tr>
+  <tr><td class="n">3</td><td><b>AI image generation</b></td><td class="hide-s">AI lifestyle scenes, backdrops and ad creatives for every product, every month</td><td class="p">Included</td><td class="p"><span class="free">Free</span></td></tr>
+ </table></div>
+
+ <h3>Month 1 · launch package</h3>
+ <div class="tbl"><table>
+  <tr><th class="n">#</th><th>Service</th><th class="hide-s">Deliverables</th><th class="hide-s">Qty</th><th class="p">Price</th></tr>
+  <tr><td class="n">1</td><td><b>Branding &amp; creative design</b></td><td class="hide-s">Brand guide, logo variants, colour and type system, 12 post templates, box sticker, thank-you and QR card</td><td class="hide-s">1 set</td><td class="p">₹6,000</td></tr>
+  <tr><td class="n">2</td><td><b>Shopify store setup</b></td><td class="hide-s">Store settings, product upload with variants, descriptions, SEO tags, discount codes, abandoned-cart flow</td><td class="hide-s">Up to 30 products</td><td class="p">₹5,000</td></tr>
+  <tr><td class="n">3</td><td><b>Payment gateway</b></td><td class="hide-s">Razorpay: UPI, cards, net banking, wallets, COD rules, live test order</td><td class="hide-s">1</td><td class="p">₹1,500</td></tr>
+  <tr><td class="n">4</td><td><b>Logistics</b></td><td class="hide-s">Shiprocket: pickup, courier rules, shipping rates, tracking page, COD and RTO settings</td><td class="hide-s">1</td><td class="p">₹1,500</td></tr>
+  <tr><td class="n">5</td><td><b>Google setup</b></td><td class="hide-s">Merchant Center with free Shopping listings, Search Console + sitemap, GA4, Business Profile</td><td class="hide-s">4 accounts</td><td class="p">₹3,500</td></tr>
+  <tr><td class="n">6</td><td><b>Meta setup</b></td><td class="hide-s">Business Suite, Facebook page, Instagram shop and catalogue, Pixel + Conversions API</td><td class="hide-s">1</td><td class="p">₹2,500</td></tr>
+  <tr><td class="n">7</td><td><b>WhatsApp &amp; email</b></td><td class="hide-s">WhatsApp Business catalogue and quick replies; welcome, order and abandoned-cart emails</td><td class="hide-s">1</td><td class="p">₹2,000</td></tr>
+  <tr><td class="n">8</td><td><b>Product photography</b></td><td class="hide-s">1 studio shoot day: white-background catalogue + colour-backdrop lifestyle shots, edited</td><td class="hide-s">30 + 20 photos</td><td class="p">₹9,000</td></tr>
+  <tr><td class="n">9</td><td><b>Video content</b></td><td class="hide-s">Printer time-lapse, painting close-up, unboxing, desk setup</td><td class="hide-s">4 reels</td><td class="p">₹4,000</td></tr>
+  <tr><td class="n">10</td><td><b>Social media management</b></td><td class="hide-s">Profile makeover, 12 feed posts, daily stories, captions, community replies</td><td class="hide-s">1 month</td><td class="p">₹6,000</td></tr>
+  <tr><td class="n">11</td><td><b>Ads management</b></td><td class="hide-s">Meta ads (awareness, retargeting, catalogue) + Google Shopping / Performance Max</td><td class="hide-s">1 month</td><td class="p">₹4,000</td></tr>
+  <tr><td class="n">12</td><td><b>SEO &amp; GEO basics</b></td><td class="hide-s">On-page SEO for collections and products, schema markup, AI-search friendly content</td><td class="hide-s">1</td><td class="p">₹2,000</td></tr>
+  <tr><td class="n">13</td><td><b>Analytics &amp; reporting</b></td><td class="hide-s">Live dashboard + end-of-month report</td><td class="hide-s">1</td><td class="p">₹1,000</td></tr>
+  <tr class="sub"><td class="n"></td><td>Month 1 subtotal</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹48,000</td></tr>
+  <tr><td class="n"></td><td>GST @ 18%</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹8,640</td></tr>
+  <tr class="tot"><td class="n"></td><td>Month 1 total</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹56,640</td></tr>
+ </table></div>
+
+ <h3>Month 2 onwards · growth retainer</h3>
+ <div class="tbl"><table>
+  <tr><th class="n">#</th><th>Service</th><th class="hide-s">Deliverables</th><th class="hide-s">Per month</th><th class="p">Price</th></tr>
+  <tr><td class="n">1</td><td><b>Social media management</b></td><td class="hide-s">Feed posts, reels, daily stories, captions, hashtags, comment and DM replies, content calendar</td><td class="hide-s">12 posts + 6 reels</td><td class="p">₹6,000</td></tr>
+  <tr><td class="n">2</td><td><b>Ads management</b></td><td class="hide-s">Meta + Google: new creatives every 2 weeks, audience tests, retargeting, budget optimisation</td><td class="hide-s">Ongoing</td><td class="p">₹3,500</td></tr>
+  <tr><td class="n">3</td><td><b>Product photography</b></td><td class="hide-s">New products on white and colour backdrops</td><td class="hide-s">Up to 10</td><td class="p">₹1,500</td></tr>
+  <tr><td class="n">4</td><td><b>Website care &amp; CRO</b></td><td class="hide-s">Product uploads, drop and festival banners, fixes, one conversion improvement</td><td class="hide-s">Ongoing</td><td class="p">₹1,500</td></tr>
+  <tr><td class="n">5</td><td><b>Email &amp; WhatsApp marketing</b></td><td class="hide-s">Campaigns for drops, festivals and restocks; flows kept updated</td><td class="hide-s">2 campaigns</td><td class="p">₹1,000</td></tr>
+  <tr><td class="n">6</td><td><b>SEO &amp; GEO</b></td><td class="hide-s">On-page fixes, blog posts, Merchant Center health</td><td class="hide-s">2 blogs</td><td class="p">₹1,000</td></tr>
+  <tr><td class="n">7</td><td><b>Reporting</b></td><td class="hide-s">Monthly report + 30-minute review call</td><td class="hide-s">1</td><td class="p">₹500</td></tr>
+  <tr><td class="n">8</td><td><b>Influencer &amp; UGC</b></td><td class="hide-s">Creator shortlist for barter collabs, UGC from happy buyers</td><td class="hide-s">Ongoing</td><td class="p"><span class="free">Included</span></td></tr>
+  <tr><td class="n">9</td><td><b>AI image generation</b></td><td class="hide-s">Fresh AI images and ad creatives</td><td class="hide-s">Ongoing</td><td class="p"><span class="free">Included</span></td></tr>
+  <tr class="sub"><td class="n"></td><td>Monthly subtotal</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹15,000</td></tr>
+  <tr><td class="n"></td><td>GST @ 18%</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹2,700</td></tr>
+  <tr class="tot"><td class="n"></td><td>Monthly total</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹17,700</td></tr>
+  <tr class="alt"><td class="n"></td><td>With a 6-month commitment (₹14,000 + ₹2,520 GST)</td><td class="hide-s"></td><td class="hide-s"></td><td class="p">₹16,520</td></tr>
+ </table></div>
+
+ <h3>First 6 months at a glance</h3>
+ <div class="tbl"><table>
+  <tr><th>Plan</th><th class="p">Month 1</th><th class="p">Months 2–6</th><th class="p">6-month total</th></tr>
+  <tr><td><b>Standard</b></td><td class="p">₹56,640</td><td class="p">₹88,500</td><td class="p">₹1,45,140</td></tr>
+  <tr class="alt"><td><b>6-month commitment</b></td><td class="p">₹56,640</td><td class="p">₹82,600</td><td class="p">₹1,39,240</td></tr>
+ </table></div>
+ <p class="note">All totals include 18% GST. <b>Not included</b> (paid by the client at actual cost): ad spend on Meta and Google, Shopify subscription, domain, Razorpay and courier fees, paid stock music or fonts, influencer fees beyond barter, shoot props over ₹2,000.</p>
+ <p class="note"><b>Payment terms:</b> month 1 is 50% to start and 50% when the store goes live. The retainer is billed in advance by the 5th of each month. Quote valid for 15 days.</p>
+</div></section>
+
+<section id="timeline"><div class="w">
+ <span class="eyebrow">Timeline</span>
+ <h2>Store live by day 21.</h2>
+ <ol class="steps">
+  <li><b>Days 1–3 · Kick-off</b><span>Onboarding call, product list and prices, access to Shopify, Meta, Google, Razorpay and courier.</span></li>
+  <li><b>Days 4–10 · Brand + shoot</b><span>Brand guide approved, studio shoot day, AI images generated, templates ready.</span></li>
+  <li><b>Days 8–18 · Store build</b><span>Theme set up, products uploaded, payments, shipping and policies tested with a live test order.</span></li>
+  <li><b>Days 15–20 · Google + Meta</b><span>Merchant Center, Search Console, GA4, Pixel, catalogue and Instagram shop approved.</span></li>
+  <li><b>Day 21 · Launch</b><span>Store live, launch post and reel, WhatsApp broadcast to existing customers.</span></li>
+  <li><b>Days 22–30 · Ads + content</b><span>Meta and Google campaigns running, daily stories, first weekly performance report.</span></li>
+ </ol>
+
+ <h3>Targets (starting assumptions, reset after month 1)</h3>
+ <div class="tbl"><table>
+  <tr><th>Metric</th><th class="p">Month 1</th><th class="p">Month 3</th></tr>
+  <tr><td>Instagram followers gained</td><td class="p">1,000</td><td class="p">5,000+</td></tr>
+  <tr><td>Average reel views</td><td class="p">3,000</td><td class="p">15,000</td></tr>
+  <tr><td>Products on Google Shopping</td><td class="p">All live</td><td class="p">All live</td></tr>
+  <tr><td>Orders from social + ads</td><td class="p">Baseline</td><td class="p">3× month 1</td></tr>
+  <tr><td>Return on ad spend</td><td class="p">Baseline</td><td class="p">2.5×+</td></tr>
+ </table></div>
+
+ <div class="two" style="margin-top:22px">
+  <div class="box"><h4>What we need from you</h4><ul>
+   <li>Final product list with prices and print times</li><li>2–3 samples of every product for the shoot</li><li>GST and bank details for Razorpay</li><li>Pickup address for the courier</li><li>One contact who approves content within 48 hours</li></ul></div>
+  <div class="box"><h4>Terms</h4><ul>
+   <li>Minimum engagement of 3 months, then 30 days' notice either way</li><li>All brand assets, photos and website files belong to Print &amp; Play Co. once paid</li><li>Character figures will be original or licensed designs, keeping the store and ads clear of copyright strikes</li></ul></div>
+ </div>
+</div></section>
+
+<footer><div class="w">
+ <div class="disp">Let's print the next chapter.</div>
+ <p>Approve this proposal, pay the 50% month 1 advance, and we book the kick-off call within 48 hours.</p>
+ <div class="row">
+  <a href="https://wa.me/919289031400" target="_blank" rel="noopener">Approve on WhatsApp</a>
+  <a class="o" href="https://digistick.in" target="_blank" rel="noopener">digistick.in</a>
+  <a class="o" href="tel:+919429690787">+91 94296 90787</a>
+ </div>
+ <p class="fine">Digistick · AI-powered branding &amp; marketing agency · Noida. Instagram visuals on this page are AI-generated concepts for illustration.</p>
+</div></footer>
+
+</body>
+</html>
